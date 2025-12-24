@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedExp - Smart Medicine Expiry Scanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-file-medical"></i>
+                <h1>MedExp</h1>
+            </div>
+            <div class="settings-wrapper">
+                <button id="settings-btn" class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+                <!-- Settings Dropdown -->
+                <div id="settings-dropdown" class="settings-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>Reach Out</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>Help</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Dashboard / Overview -->
+            <section class="dashboard">
+                <div class="stats-card">
+                    <div class="stat-item safe">
+                        <span class="stat-val" id="count-safe">0</span>
+                        <span class="stat-label">Safe</span>
+                    </div>
+                    <div class="stat-item warning">
+                        <span class="stat-val" id="count-warning">0</span>
+                        <span class="stat-label">Expiring</span>
+                    </div>
+                    <div class="stat-item expired">
+                        <span class="stat-val" id="count-expired">0</span>
+                        <span class="stat-label">Expired</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-grid">
+                <button class="action-card" id="btn-scan-barcode">
+                    <div class="icon-wrapper blue">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <span>Scan Barcode</span>
+                </button>
+                <button class="action-card" id="btn-manual-entry">
+                    <div class="icon-wrapper green">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <span>Manual Entry</span>
+                </button>
+            </section>
+
+            <!-- Search & Filters -->
+            <section class="list-controls">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search medicines...">
+                </div>
+                <div class="filter-chips">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="safe">Safe</button>
+                    <button class="chip" data-filter="warning">Expiring</button>
+                    <button class="chip" data-filter="expired">Expired</button>
+                </div>
+            </section>
+
+            <!-- Medicine List -->
+            <section class="medicine-list" id="medicine-list">
+                <!-- Items will be injected here by JS -->
+                <div class="empty-state">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <p>No medicines scanned yet.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button (FAB) -->
+        <button class="fab" id="fab-add"><i class="fa-solid fa-plus"></i></button>
+
+        <!-- Modals -->
+
+        <!-- Manual Entry Modal -->
+        <div class="modal" id="modal-manual">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Medicine</h2>
+                    <button class="close-btn" id="close-manual"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="manual-form">
+                    <div class="form-group">
+                        <label for="med-name">Medicine Name</label>
+                        <input type="text" id="med-name" required placeholder="e.g. Dolo 650">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Type</label>
+                        <div class="radio-group">
+                            <label class="radio-chip">
+                                <input type="radio" name="date-type" value="expiry" checked>
+                                <span>Expiry Date</span>
+                            </label>
+                            <label class="radio-chip">
+                                <input type="radio" name="date-type" value="purchase">
+                                <span>Purchase Date</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="date-input" id="date-label">Expiry Date</label>
+                        <input type="date" id="date-input" required>
+                        <small id="date-help" class="hidden">Estimated expiry: Purchase date + 1 year</small>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Medicine</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scanner Simulation Modal -->
+        <div class="modal" id="modal-scanner">
+            <div class="modal-content scanner-view">
+                <div class="scanner-header">
+                    <h2 id="scanner-title">Scanning...</h2>
+                    <button class="close-btn" id="close-scanner"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="scan-area">
+                    <div class="scan-line"></div>
+                    <i class="fa-solid fa-barcode" id="scan-icon"></i>
+                </div>
+                <p id="scan-instructions">Align code within frame</p>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
